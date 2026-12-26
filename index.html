@@ -28,10 +28,10 @@
   --on: #0b3024;
   --warn: #ffbf89;
   --alt: #f2ba80;
-  --s1: #35a87e;
-  --s2: #5a93e0;
-  --s3: #dd7f2c;
-  --s4: #e0619f;
+  --ch1: #35a87e;
+  --ch2: #5a93e0;
+  --ch3: #dd7f2c;
+  --ch4: #e0619f;
   --serif: Georgia, "Noto Serif SC", STZhongsong, "Songti SC", SimSun, serif;
   --code: "SFMono-Regular", Consolas, Menlo, monospace;
 }
@@ -51,10 +51,10 @@
   --on: #fff;
   --warn: #9b4f0b;
   --alt: #ba640c;
-  --s1: #0a7d56;
-  --s2: #2a6fc4;
-  --s3: #d0620a;
-  --s4: #c2468f;
+  --ch1: #0a7d56;
+  --ch2: #2a6fc4;
+  --ch3: #d0620a;
+  --ch4: #c2468f;
 }
 * {
   box-sizing: border-box;
@@ -4107,7 +4107,7 @@ function draw() {
   };
 }
 // 家庭分布页。横轴为数值时画折线，为分组时画柱。
-const CHANNELS = { ra: "--s1", rb: "--s2", inc: "--s3", pref: "--s4", pc: "--s4", disc: "--s4" };
+const CHANNELS = { ra: "--ch1", rb: "--ch2", inc: "--ch3", pref: "--ch4", pc: "--ch4", disc: "--ch4" };
 function smallChart({ name, series, x, bars, unit, zero = true }) {
   const all = series.flatMap((s) => s.values),
     n = series[0].values.length,
@@ -4238,13 +4238,13 @@ function showHouseholds(pane, data) {
   const tenth = (i) => (i ? (i === 9 ? "最富 10%" : `第 ${i + 1} 组`) : "最穷 10%");
   put(
     "groups",
-    smallChart({ name: "各财富组的边际消费倾向", bars: true, series: [{ color: "var(--s1)", values: data.groups }], x: data.groups.map((_, i) => i + 1) }),
+    smallChart({ name: "各财富组的边际消费倾向", bars: true, series: [{ color: "var(--ch1)", values: data.groups }], x: data.groups.map((_, i) => i + 1) }),
     (i) => (i < 0 ? `全体平均 ${data.mpc.toFixed(3)}` : `${tenth(i)}　${data.groups[i].toFixed(3)}`),
   );
   table("groups", ["财富组", "边际消费倾向"], data.groups.map((v, i) => [tenth(i), v.toFixed(4)]));
   put(
     "impc",
-    smallChart({ name: "一次性收入的消费路径", series: [{ color: "var(--s1)", values: data.impc }], x: data.impc.map((_, i) => (i % 4 ? "" : i)) }),
+    smallChart({ name: "一次性收入的消费路径", series: [{ color: "var(--ch1)", values: data.impc }], x: data.impc.map((_, i) => (i % 4 ? "" : i)) }),
     (i) => (i < 0 ? `当季 ${data.impc[0].toFixed(3)}` : `第 ${i} 期　${data.impc[i].toFixed(4)}`),
   );
   table("impc", ["季度", "消费变动"], data.impc.map((v, i) => [i, v.toFixed(4)]));
@@ -4253,7 +4253,7 @@ function showHouseholds(pane, data) {
     "lorenz",
     smallChart({
       name: "财富洛伦兹曲线",
-      series: [{ color: "var(--s1)", values: data.lorenz, short: "财富份额" }, { color: "var(--quiet)", values: even, dash: "4 4", short: "完全平均" }],
+      series: [{ color: "var(--ch1)", values: data.lorenz, short: "财富份额" }, { color: "var(--quiet)", values: even, dash: "4 4", short: "完全平均" }],
       x: even.map((v, i) => (i % 10 ? "" : percent(v, 0))),
     }),
     (i) => (i < 0 ? `基尼系数 ${data.gini.toFixed(3)}` : `最穷的 ${percent(even[i], 0)} 家庭持有 ${percent(data.lorenz[i])} 的财富`),
